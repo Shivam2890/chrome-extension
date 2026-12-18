@@ -47,7 +47,7 @@ const App = () => {
         chrome.storage.local.set(
           { resume: { name: file.name, content: pdfIntoString } }, () => {
 
-            console.log('chorme saved data')
+            console.log('chorme pdfIntoString saved data')
             setResumeName(file.name)
             setStatusMsg('Resume uploaded successfully!')
             setTimeout(() => setStatusMsg('Stored chrome extension'), 3000)
@@ -56,7 +56,7 @@ const App = () => {
       }
 
       else {
-        // Fallback for development/non-extension context
+        //Fallback for development/non-extension context
         setResumeName(file.name)
         setStatusMsg('Resume saved locally (dev mode)!')
         setTimeout(() => setStatusMsg(''), 3000)
@@ -67,6 +67,9 @@ const App = () => {
     reader.readAsDataURL(file)
     //readAsDataURL does not give the data sync. the actual data comes in the event obj inside onload
   }
+
+  //1App.jsx
+  //2content.js
 
   return (
     <div className="w-[380px] min-h-[220px] bg-slate-950 text-slate-100 p-5 font-sans flex flex-col justify-between border border-slate-800 shadow-2xl overflow-hidden rounded-lg">
