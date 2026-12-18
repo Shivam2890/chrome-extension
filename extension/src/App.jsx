@@ -71,13 +71,22 @@ const App = () => {
 
         //it store in the devTool of extension(npm run build) in application-extension-local
         chrome.storage.local.set(
-          { resume: { name: file.name, content: pdfIntoString } }, () => {
+          {
+            resume: { name: file.name, content: pdfIntoString },
+            latestAnalysis: null //Clear the previous analysis from Chrome Storage
+          },
+          () => {
 
-            console.log('chorme pdfIntoString saved data')
+            console.log('chrome pdfIntoString saved data')
+
             setResumeName(file.name)
+            setAnalysis(null) //Clear the previous analysis from React state
+
             setStatusMsg('Resume uploaded successfully!')
+
             setTimeout(() => setStatusMsg('Stored chrome extension'), 3000)
-          })
+          }
+        )
 
       }
 
